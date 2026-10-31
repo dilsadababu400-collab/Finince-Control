@@ -34,10 +34,14 @@ class DashboardViewModel @Inject constructor(
     val uiState: StateFlow<DashboardUiState> = combine(
         userPreferencesRepository.householdName,
         userPreferencesRepository.selectedSeason,
+        userPreferencesRepository.selectedYear,
         transactionRepository.getAllTransactions(),
         categoryRepository.getAllCategories()
-    ) { name, season, transactions, categories ->
+    ) { name, season, year, transactions, categories ->
         val categoryMap = categories.associateBy { it.id }
+
+        // Filter transactions strictly for the selected Season and Year
+        val seasonTransactions = transactions.filter { it.season == season && it.year == year }
 
         var incomeTotal = 0.0
         var expenseTotal = 0.0
@@ -45,7 +49,7 @@ class DashboardViewModel @Inject constructor(
 
         val categoryExpenseMap = mutableMapOf<Long, Double>()
 
-        transactions.forEach { tx ->
+        seasonTransactions.forEach { tx ->
             when (tx.type) {
                 CategoryType.INCOME -> incomeTotal += tx.amount
                 CategoryType.EXPENSE -> {
@@ -75,7 +79,7 @@ class DashboardViewModel @Inject constructor(
                 )
             }
 
-        val recents = transactions.map { tx ->
+        val recents = seasonTransactions.map { tx ->
             val cat = categoryMap[tx.categoryId]
             RecentTransactionItem(
                 id = tx.id,
@@ -90,7 +94,7 @@ class DashboardViewModel @Inject constructor(
             )
         }
 
-        val allTxItems = transactions.map { tx ->
+        val allTxItems = seasonTransactions.map { tx ->
             val cat = categoryMap[tx.categoryId]
             RecentTransactionItem(
                 id = tx.id,
@@ -108,6 +112,7 @@ class DashboardViewModel @Inject constructor(
         DashboardUiState(
             householdName = name,
             selectedSeason = season,
+            selectedYear = year,
             totalBalance = balanceTotal,
             totalIncome = incomeTotal,
             totalExpense = expenseTotal,
@@ -126,6 +131,12 @@ class DashboardViewModel @Inject constructor(
     fun updateSeason(season: String) {
         viewModelScope.launch {
             userPreferencesRepository.saveSeason(season)
+        }
+    }
+
+    fun updateYear(year: String) {
+        viewModelScope.launch {
+            userPreferencesRepository.saveYear(year)
         }
     }
 

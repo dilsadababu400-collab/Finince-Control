@@ -1,6 +1,5 @@
 package com.example.finincecontrol.ui.screens.more
 
-import android.app.Activity
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -72,7 +71,7 @@ fun MoreScreen(
                     Icon(imageVector = Icons.Default.Home, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = "घरको नाम / मुखिया (Household Name)",
+                        text = stringResource(id = R.string.household_name_title),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                     )
                 }
@@ -84,7 +83,7 @@ fun MoreScreen(
                     },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    placeholder = { Text("उदा: रामबहादुर थारू") }
+                    placeholder = { Text(stringResource(id = R.string.household_name_placeholder)) }
                 )
             }
         }
@@ -145,7 +144,6 @@ fun MoreScreen(
                                 if (currentLanguage != tag) {
                                     viewModel.setLanguage(tag)
                                     LocaleHelper.setLocale(context, tag)
-                                    (context as? Activity)?.recreate()
                                 }
                             }
                             .padding(vertical = 8.dp),
@@ -157,7 +155,6 @@ fun MoreScreen(
                                 if (currentLanguage != tag) {
                                     viewModel.setLanguage(tag)
                                     LocaleHelper.setLocale(context, tag)
-                                    (context as? Activity)?.recreate()
                                 }
                             },
                             colors = RadioButtonDefaults.colors(selectedColor = MaterialTheme.colorScheme.primary)
@@ -185,7 +182,7 @@ fun MoreScreen(
                     Icon(imageVector = Icons.Default.Info, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     Spacer(modifier = Modifier.width(12.dp))
                     Text(
-                        text = "About Kisan Hisab",
+                        text = stringResource(id = R.string.about_app_title),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                     )
                 }
@@ -197,7 +194,7 @@ fun MoreScreen(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Version 1.0 (Offline Digital Bahi-Khata)",
+                    text = stringResource(id = R.string.about_app_subtitle),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.outline
                 )

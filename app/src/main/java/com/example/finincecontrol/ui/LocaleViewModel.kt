@@ -19,7 +19,7 @@ class LocaleViewModel @Inject constructor(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
-            initialValue = "en"
+            initialValue = "ne"
         )
 
     val householdName: StateFlow<String> = preferencesRepository.householdName

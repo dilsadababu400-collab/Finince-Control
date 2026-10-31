@@ -90,7 +90,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.finincecontrol.R
 import com.example.finincecontrol.data.local.entity.CategoryEntity
 import com.example.finincecontrol.domain.model.CategoryType
-import com.example.finincecontrol.ui.screens.add_transaction.getEnglishSubtitle
 import com.example.finincecontrol.ui.screens.dashboard.resolveCategoryName
 import kotlinx.coroutines.launch
 
@@ -142,19 +141,19 @@ fun CategoryManagerScreen(
     if (uiState.showDeleteDialog && uiState.deleteCandidate != null) {
         AlertDialog(
             onDismissRequest = { viewModel.dismissDeleteDialog() },
-            title = { Text("श्रेणी हटाउने (Delete Category)") },
+            title = { Text(stringResource(id = R.string.delete_category_title)) },
             text = { Text(uiState.deleteWarningMessage ?: "") },
             confirmButton = {
                 Button(
                     onClick = { viewModel.confirmDelete(uiState.deleteCandidate!!.category) },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("हटाउनुहोस् (Delete)", color = Color.White)
+                    Text(stringResource(id = R.string.delete_action), color = Color.White)
                 }
             },
             dismissButton = {
                 OutlinedButton(onClick = { viewModel.dismissDeleteDialog() }) {
-                    Text("रद्द गर्नुहोस् (Cancel)")
+                    Text(stringResource(id = R.string.btn_cancel))
                 }
             }
         )
@@ -260,12 +259,12 @@ fun CategoryManagerScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "श्रेणी मिलाउनुहोस् (Customize Categories)",
+                            text = stringResource(id = R.string.customize_categories_title),
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                         )
                         Spacer(modifier = Modifier.height(2.dp))
                         Text(
-                            text = "आफ्नो आवश्यकता अनुसार श्रेणीहरू थप्नुहोस् वा सम्पादन गर्नुहोस्",
+                            text = stringResource(id = R.string.customize_categories_subtitle),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -354,7 +353,7 @@ fun CategoryManagerScreen(
                         Icon(imageVector = Icons.Default.Add, contentDescription = null)
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "+ नयाँ श्रेणी जोड्नुहोस्",
+                            text = stringResource(id = R.string.add_category_btn),
                             style = MaterialTheme.typography.titleMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
@@ -382,7 +381,7 @@ fun CategoryManagerScreen(
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = "किसान टिप: आफ्नो खेती र घरको लागि छुट्टाछुट्टै श्रेणी बनाउनुहोस् (Tip: Keep separate categories for farm & household)",
+                                text = stringResource(id = R.string.farmer_tip),
                                 style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                                 color = Color(0xFFE65100)
                             )
@@ -406,7 +405,6 @@ fun CategoryItemCard(
 ) {
     val category = item.category
     val catName = resolveCategoryName(category.nameKey, category.customName)
-    val subTitle = getEnglishSubtitle(category.nameKey)
 
     val badgeColor = when (selectedType) {
         CategoryType.INCOME -> Color(0xFF0D631B)
@@ -453,7 +451,7 @@ fun CategoryItemCard(
                             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                         )
                         Text(
-                            text = "$subTitle • ${item.txCount} कारोबार",
+                            text = "${item.txCount} कारोबार",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.outline
                         )
@@ -568,7 +566,7 @@ fun CategoryItemCard(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = "+ उप-श्रेणी जोड्नुहोस्",
+                            text = stringResource(id = R.string.add_subcategory_btn),
                             style = MaterialTheme.typography.labelMedium.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
@@ -579,7 +577,7 @@ fun CategoryItemCard(
             } else {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "+ उप-श्रेणी जोड्नुहोस्",
+                    text = stringResource(id = R.string.add_subcategory_btn),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary
@@ -608,7 +606,7 @@ fun AddEditCategorySheetContent(
             .fillMaxWidth()
             .padding(20.dp)
     ) {
-        val titleText = if (uiState.editingCategory != null) "श्रेणी सम्पादन गर्नुहोस्" else "नयाँ श्रेणी थप्नुहोस्"
+        val titleText = if (uiState.editingCategory != null) stringResource(id = R.string.edit_category_sheet_title) else stringResource(id = R.string.add_category_sheet_title)
         Text(
             text = titleText,
             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
@@ -617,7 +615,7 @@ fun AddEditCategorySheetContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "श्रेणीको नाम (Category Name)",
+            text = stringResource(id = R.string.category_label),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
         )
         Spacer(modifier = Modifier.height(6.dp))
@@ -625,7 +623,6 @@ fun AddEditCategorySheetContent(
             value = uiState.addEditName,
             onValueChange = onNameChange,
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("उदा: फलफूल बिक्री / मर्मत सम्भार") },
             singleLine = true,
             trailingIcon = {
                 Icon(
@@ -639,13 +636,13 @@ fun AddEditCategorySheetContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "मुख्य श्रेणी (Parent Category)",
+            text = stringResource(id = R.string.parent_category_label),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
         )
         Spacer(modifier = Modifier.height(6.dp))
 
         val selectedParentObj = uiState.availableParentsForType.find { it.id == uiState.addEditParentId }
-        val parentDisplayText = selectedParentObj?.let { resolveCategoryName(it.nameKey, it.customName) } ?: "मुख्य श्रेणी (None - Top level)"
+        val parentDisplayText = selectedParentObj?.let { resolveCategoryName(it.nameKey, it.customName) } ?: stringResource(id = R.string.none_top_level)
 
         Box(modifier = Modifier.fillMaxWidth()) {
             OutlinedTextField(
@@ -669,7 +666,7 @@ fun AddEditCategorySheetContent(
                 onDismissRequest = { parentDropdownExpanded = false }
             ) {
                 DropdownMenuItem(
-                    text = { Text("मुख्य श्रेणी (None - Top level)") },
+                    text = { Text(stringResource(id = R.string.none_top_level)) },
                     onClick = {
                         onParentChange(null)
                         parentDropdownExpanded = false
@@ -691,7 +688,7 @@ fun AddEditCategorySheetContent(
         Spacer(modifier = Modifier.height(16.dp))
 
         Text(
-            text = "आइकॉन छान्नुहोस् (Select Icon)",
+            text = stringResource(id = R.string.select_icon_label),
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold)
         )
         Spacer(modifier = Modifier.height(8.dp))
@@ -735,7 +732,7 @@ fun AddEditCategorySheetContent(
             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
         ) {
             Text(
-                text = "सेभ गर्नुहोस् (Save Category)",
+                text = stringResource(id = R.string.btn_save),
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold,
                     color = Color.White

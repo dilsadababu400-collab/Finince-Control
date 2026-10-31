@@ -5,8 +5,6 @@ import java.util.Locale
 
 object BikramSambatConverter {
 
-    private val devanagariDigits = charArrayOf('०', '१', '२', '३', '४', '५', '६', '७', '८', '९')
-
     private val bsMonthsNepali = listOf(
         "वैशाख", "जेठ", "असार", "साउन", "भदौ", "असोज",
         "कात्तिक", "मंसिर", "पुस", "माघ", "फागुन", "चैत"
@@ -37,19 +35,7 @@ object BikramSambatConverter {
             bsMonthsEnglish[bsMonthIdx]
         }
 
-        val dayStr = if (locale.language == "ne" || locale.language == "hi") {
-            toDevanagari(bsDay)
-        } else {
-            bsDay.toString()
-        }
-
-        val yearStr = if (locale.language == "ne" || locale.language == "hi") {
-            toDevanagari(bsYear)
-        } else {
-            bsYear.toString()
-        }
-
-        return "$dayStr $monthName $yearStr"
+        return "$bsDay $monthName $bsYear"
     }
 
     fun getBsYear(timestamp: Long = System.currentTimeMillis()): Int {
@@ -75,18 +61,5 @@ object BikramSambatConverter {
             10 -> if (adDay < 17) Pair(6, adDay + 14) else Pair(7, adDay - 16)
             else -> if (adDay < 16) Pair(7, adDay + 15) else Pair(8, adDay - 15)
         }
-    }
-
-    private fun toDevanagari(num: Int): String {
-        val sb = StringBuilder()
-        val str = num.toString()
-        for (ch in str) {
-            if (ch in '0'..'9') {
-                sb.append(devanagariDigits[ch - '0'])
-            } else {
-                sb.append(ch)
-            }
-        }
-        return sb.toString()
     }
 }

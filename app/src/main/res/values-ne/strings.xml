@@ -10,17 +10,41 @@
 
     <string name="dashboard_title">मुख्य विवरण</string>
     <string name="dashboard_greeting_generic">नमस्ते, किसान मित्र</string>
+    <string name="greeting_hi">नमस्ते %1$s 👋</string>
+    <string name="bs_year_format">वर्ष %1$s BS</string>
+    <string name="safe_badge">सुरक्षित</string>
 
     <string name="card_balance">कुल बचत रकम</string>
     <string name="card_income">कुल आम्दानी</string>
     <string name="card_expense">कुल खर्च</string>
     <string name="card_loan">कुल बाँकी कर्जा</string>
 
+    <string name="expense_breakdown_title">खर्च विवरण</string>
+    <string name="recent_entries_title">पछिल्ला कारोबारहरू</string>
+    <string name="entries_count_format">%1$d वटा</string>
+    <string name="no_entries_season">यस सिजनमा अहिलेसम्म कुनै हिसाब छैन।</string>
+    <string name="see_all_format">सबै (%1$d) हेर्नुहोस्</string>
+    <string name="show_less">कम हेर्नुहोस्</string>
+
+    <string name="delete_entry_title">हिसाब हटाउने</string>
+    <string name="delete_entry_confirm">के तपाईं यो हिसाब हटाउन चाहनुहुन्छ?</string>
+    <string name="photo_preview_title">रसिद वा बिलको फोटो</string>
+    <string name="photo_not_found">फोटो फेला परेन</string>
+    <string name="close">बन्द गर्नुहोस्</string>
+    <string name="delete_action">हटाउनुहोस्</string>
+
+    <string name="filter_total_income_format">कुल आय (%1$d वटा)</string>
+    <string name="filter_total_expense_format">कुल खर्च (%1$d वटा)</string>
+    <string name="filter_total_loan_format">कुल कर्जा (%1$d वटा)</string>
+    <string name="transaction_list_title">कारोबार सूची</string>
+    <string name="no_transactions_found">कुनै कारोबार भेटिएन।</string>
+
     <string name="btn_save">सेभ गर्नुहोस्</string>
     <string name="btn_cancel">रद्द गर्नुहोस्</string>
     <string name="btn_share">शेयर गर्नुहोस्</string>
     <string name="btn_generate_pdf">PDF बनाउनुहोस्</string>
     <string name="btn_send_to_family">परिवारलाई पठाउनुहोस्</string>
+    <string name="ok">छान्नुहोस्</string>
 
     <string name="add_transaction_title">हिसाब थप्नुहोस्</string>
     <string name="tab_income">आय</string>
@@ -28,23 +52,68 @@
     <string name="tab_loan">कर्जा / सापट</string>
 
     <string name="amount_label">रकम</string>
+    <string name="amount_label_income">आय रकम</string>
+    <string name="amount_label_expense">खर्च रकम</string>
+    <string name="amount_label_loan">कर्जा रकम</string>
+    <string name="voice_input_prompt">बोलकर रकम र विवरण भन्नुहोस्</string>
+
     <string name="amount_hint">०</string>
     <string name="category_label">श्रेणी</string>
     <string name="subcategory_label">उप-श्रेणी</string>
     <string name="note_label">विवरण / नोट</string>
     <string name="note_hint">केही नोट लेख्नुहोस्…</string>
+    <string name="item_name_label">सामानको नाम / विवरण</string>
+    <string name="item_name_placeholder">उदा: ५ क्विन्टल धान बिक्री / किराना सामान</string>
+    <string name="save_entry_btn">सेभ गर्नुहोस्</string>
+
     <string name="date_label">मिति</string>
     <string name="today">आज</string>
     <string name="yesterday">हिजो</string>
     <string name="day_before_yesterday">अस्ति</string>
+    <string name="transaction_date_title">कारोबारको मिति</string>
+    <string name="change_date">परिवर्तन गर्नुहोस्</string>
+    <string name="nepali_date_format">नेपाली मिति: %1$s</string>
 
     <string name="lender_label">साहू/संस्थाको नाम</string>
+    <string name="lender_title">किससँग कर्जा लिएको?</string>
     <string name="lender_hint">साहूकार / बैंक / नातेदारको नाम</string>
+    <string name="quick_lender_moneylender">स्थानीय साहूकार</string>
+    <string name="quick_lender_bank">बैंक / सहकारी</string>
+    <string name="quick_lender_relative">नातेदार / इष्टमित्र</string>
+
+    <string name="long_press_rename_hint">(नाम फेर्न थिचिराख्नुहोस्)</string>
+    <string name="rename_category_title">श्रेणीको नाम फेर्नुहोस्</string>
+    <string name="rename_category_prompt">नयाँ नाम लेख्नुहोस्:</string>
+
+    <string name="crop_lot_title">बिक्री किश्त</string>
+    <string name="crop_lot_1">किश्त १</string>
+    <string name="crop_lot_2">किश्त २</string>
+    <string name="crop_lot_3">किश्त ३</string>
+    <string name="crop_lot_final">अन्तिम किश्त</string>
+
     <string name="receipt_photo_label">रसिद / बिलको फोटो</string>
+    <string name="receipt_photo_title">रसिद वा बिलको फोटो</string>
+    <string name="photo_box_title">फोटो खिच्नुहोस्</string>
+    <string name="photo_box_subtitle">खाद, बीउ वा बिलको स्पष्ट फोटो</string>
+    <string name="photo_clear_badge">स्पष्ट देखिएको छ</string>
+    <string name="photo_source_title">फोटो छान्नुहोस्</string>
+    <string name="camera">क्यामेराबाट खिच्नुहोस्</string>
+    <string name="gallery">ग्यालेरीबाट छान्नुहोस्</string>
 
     <string name="category_manager_title">श्रेणी मिलाउनुहोस्</string>
+    <string name="customize_categories_title">श्रेणी मिलाउनुहोस्</string>
+    <string name="customize_categories_subtitle">आफ्नो आवश्यकता अनुसार श्रेणीहरू थप्नुहोस् वा सम्पादन गर्नुहोस्</string>
     <string name="btn_add_category">नयाँ श्रेणी जोड्नुहोस्</string>
     <string name="btn_add_subcategory">उप-श्रेणी जोड्नुहोस्</string>
+    <string name="add_category_btn">+ नयाँ श्रेणी जोड्नुहोस्</string>
+    <string name="add_subcategory_btn">+ उप-श्रेणी जोड्नुहोस्</string>
+    <string name="farmer_tip">किसान टिप: आफ्नो खेती र घरको लागि छुट्टाछुट्टै श्रेणी बनाउनुहोस्</string>
+    <string name="parent_category_label">मुख्य श्रेणी</string>
+    <string name="select_icon_label">आइकॉन छान्नुहोस्</string>
+    <string name="none_top_level">मुख्य श्रेणी (माथिल्लो तह)</string>
+    <string name="edit_category_sheet_title">श्रेणी सम्पादन गर्नुहोस्</string>
+    <string name="add_category_sheet_title">नयाँ श्रेणी थप्नुहोस्</string>
+    <string name="delete_category_title">श्रेणी हटाउने</string>
 
     <string name="report_title">हिसाब रिपोर्ट</string>
     <string name="filter_all">सबै</string>
@@ -58,27 +127,41 @@
 
     <string name="cat_farming">खेती तथा उपज बिक्री</string>
     <string name="cat_paddy">धान बिक्री</string>
-    <string name="cat_maize">मक्का बिक्री</string>
+    <string name="cat_maize">मकै / मक्का बिक्री</string>
     <string name="cat_jute">जूट बिक्री</string>
     <string name="cat_wheat">गहुँ बिक्री</string>
     <string name="cat_vegetable">तरकारी तथा दूध</string>
-    <string name="cat_labor_income">ज्याला तथा ट्रयाक्टर भाडा</string>
-    <string name="cat_remittance">परदेशबाट आएको</string>
+    <string name="cat_labor_income">मजदूरी तथा भाडा</string>
+    <string name="cat_remittance">परदेशबाट आएको रकम</string>
     <string name="cat_other_income">अन्य आम्दानी</string>
 
-    <string name="cat_fertilizer">खाद, बीउ तथा औषधि</string>
-    <string name="cat_labor">खेती मजदुर ज्याला</string>
-    <string name="cat_tractor">ट्याक्टर र डिजेल</string>
-    <string name="cat_household">घर खर्च</string>
+    <string name="cat_fertilizer">बीउ तथा खाद</string>
+    <string name="cat_labor">खेत मजदूरी (ज्याला)</string>
+    <string name="cat_tractor">ट्याक्टर तथा डिजेल</string>
+    <string name="cat_household">घरायसी खर्च</string>
     <string name="cat_groceries">किराना सामान</string>
     <string name="cat_medical">उपचार तथा औषधि</string>
     <string name="cat_school">स्कुल फि तथा किताब</string>
     <string name="cat_other_household">अन्य घरायसी खर्च</string>
 
     <string name="cat_moneylender">स्थानीय साहूकार</string>
-    <string name="cat_bank">कृषि सहकारी तथा बैंक</string>
+    <string name="cat_bank">बैंक तथा सहकारी</string>
     <string name="cat_relative">नातेदार / इष्टमित्र</string>
-    <string name="cat_other_loan">अन्य कर्जा</string>
+    <string name="cat_other_loan">अन्य कर्जा / सापट</string>
+
+    <string name="season_paddy">धान सिजन</string>
+    <string name="season_maize">मक्का सिजन</string>
+    <string name="season_jute">जूट सिजन</string>
+    <string name="season_wheat">गेहूँ सिजन</string>
+    <string name="season_mustard">तोरी सिजन</string>
+    <string name="season_vegetable">तरकारी सिजन</string>
+    <string name="season_sugarcane">उखु सिजन</string>
+    <string name="season_other">अन्य सिजन</string>
+
+    <string name="household_name_title">घरको नाम / मुखिया</string>
+    <string name="household_name_placeholder">उदा: रामबहादुर थारू</string>
+    <string name="about_app_title">किसान हिसाबको बारेमा</string>
+    <string name="about_app_subtitle">संस्करण १.० (डिजिटल बही खाता)</string>
 
     <string name="language_label">भाषा छान्नुहोस्</string>
     <string name="language_english">English</string>

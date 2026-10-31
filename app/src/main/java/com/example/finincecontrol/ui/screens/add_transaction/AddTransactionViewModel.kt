@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import com.example.finincecontrol.util.UserPreferencesRepository
 import java.io.File
 import java.util.Locale
 import javax.inject.Inject
@@ -24,7 +25,8 @@ import javax.inject.Inject
 @HiltViewModel
 class AddTransactionViewModel @Inject constructor(
     private val transactionRepository: TransactionRepository,
-    private val categoryRepository: CategoryRepository
+    private val categoryRepository: CategoryRepository,
+    private val userPreferencesRepository: UserPreferencesRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(AddTransactionUiState())
@@ -38,6 +40,16 @@ class AddTransactionViewModel @Inject constructor(
             categoryRepository.getAllCategories().collectLatest { categories ->
                 allCategoriesList = categories
                 updateCategoriesForType(_uiState.value.selectedType)
+            }
+        }
+        viewModelScope.launch {
+            userPreferencesRepository.selectedYear.collectLatest { year ->
+                _uiState.update { it.copy(selectedYear = year) }
+            }
+        }
+        viewModelScope.launch {
+            userPreferencesRepository.selectedSeason.collectLatest { season ->
+                _uiState.update { it.copy(selectedSeason = season) }
             }
         }
     }
@@ -226,6 +238,8 @@ class AddTransactionViewModel @Inject constructor(
                 categoryId = finalCategoryId,
                 amount = amount,
                 date = state.selectedDate,
+                season = state.selectedSeason,
+                year = state.selectedYear,
                 note = state.note.ifBlank { null },
                 lenderName = if (state.selectedType == CategoryType.LOAN) state.lenderName.ifBlank { null } else null,
                 receiptPhotoPath = state.receiptPhotoPath
@@ -241,5 +255,23 @@ class AddTransactionViewModel @Inject constructor(
                 )
             }
         }
+    }
+
+    fun onYearSelected(year: String) {
+        _uiState.update { it.copy(selectedYear = year) }
+        viewModelScope.launch {
+            userPreferencesRepository.saveYear(year)
+        }
+    }
+
+    fun onSeasonSelected(season: String) {
+        _uiState.update { it.copy(selectedSeason = season) }
+        viewModelScope.launch {
+            userPreferencesRepository.saveSeason(season)
+        }
+    }
+
+    fun resetSavedState() {
+        _uiState.update { it.copy(isSaved = false) }
     }
 }

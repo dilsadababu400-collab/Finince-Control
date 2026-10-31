@@ -21,9 +21,10 @@ class UserPreferencesRepository @Inject constructor(
     private val languageKey = stringPreferencesKey("selected_language")
     private val householdNameKey = stringPreferencesKey("household_name")
     private val seasonKey = stringPreferencesKey("selected_season")
+    private val yearKey = stringPreferencesKey("selected_year")
 
     val selectedLanguage: Flow<String> = context.dataStore.data.map { preferences ->
-        preferences[languageKey] ?: "en"
+        preferences[languageKey] ?: LocaleHelper.getPersistedLanguage(context)
     }
 
     val householdName: Flow<String> = context.dataStore.data.map { preferences ->
@@ -34,7 +35,12 @@ class UserPreferencesRepository @Inject constructor(
         preferences[seasonKey] ?: "धान सिजन"
     }
 
+    val selectedYear: Flow<String> = context.dataStore.data.map { preferences ->
+        preferences[yearKey] ?: "2083"
+    }
+
     suspend fun saveLanguage(languageTag: String) {
+        LocaleHelper.persistLanguage(context, languageTag)
         context.dataStore.edit { preferences ->
             preferences[languageKey] = languageTag
         }
@@ -49,6 +55,12 @@ class UserPreferencesRepository @Inject constructor(
     suspend fun saveSeason(season: String) {
         context.dataStore.edit { preferences ->
             preferences[seasonKey] = season
+        }
+    }
+
+    suspend fun saveYear(year: String) {
+        context.dataStore.edit { preferences ->
+            preferences[yearKey] = year
         }
     }
 }

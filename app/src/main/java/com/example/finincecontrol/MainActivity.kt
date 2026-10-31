@@ -1,7 +1,8 @@
 package com.example.finincecontrol
 
+import android.content.Context
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,10 +17,16 @@ import com.example.finincecontrol.ui.components.KisanBottomBar
 import com.example.finincecontrol.ui.components.KisanTopBar
 import com.example.finincecontrol.ui.navigation.AppNavHost
 import com.example.finincecontrol.ui.navigation.Screen
+import com.example.finincecontrol.util.LocaleHelper
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.applyLanguageContext(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

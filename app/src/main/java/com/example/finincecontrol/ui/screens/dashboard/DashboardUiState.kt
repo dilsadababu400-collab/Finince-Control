@@ -27,6 +27,7 @@ data class RecentTransactionItem(
 data class DashboardUiState(
     val householdName: String = "रामबहादुर थारू",
     val selectedSeason: String = "धान सिजन",
+    val selectedYear: String = "2083",
     val totalBalance: Double = 0.0,
     val totalIncome: Double = 0.0,
     val totalExpense: Double = 0.0,

@@ -18,6 +18,8 @@ data class AddTransactionUiState(
     val photoUri: Uri? = null,
     val photoFileName: String? = null,
     val photoFileSize: String? = null,
+    val selectedYear: String = "2083",
+    val selectedSeason: String = "धान सिजन",
     val showDatePicker: Boolean = false,
     val isSaved: Boolean = false,
     val errorMessage: String? = null

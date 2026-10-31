@@ -28,6 +28,8 @@ data class TransactionEntity(
     val categoryId: Long,
     val amount: Double,
     val date: Long,
+    val season: String = "धान सिजन",
+    val year: String = "२०८३",
     val note: String? = null,
     val lenderName: String? = null,
     val receiptPhotoPath: String? = null,

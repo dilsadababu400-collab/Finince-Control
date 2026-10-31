@@ -4,11 +4,9 @@ import java.util.Locale
 
 object NumberFormatter {
 
-    private val devanagariDigits = charArrayOf('०', '१', '२', '३', '४', '५', '६', '७', '८', '९')
-
     /**
      * Formats an amount using Indian Numbering System (e.g. 1,25,000).
-     * Replaces digits with Devanagari numerals if locale is Nepali ('ne') or Hindi ('hi').
+     * Uses standard English digits (0-9) across all languages for consistency.
      */
     fun formatAmount(
         amount: Double,
@@ -16,12 +14,7 @@ object NumberFormatter {
         currencySymbol: String = if (locale.language == "ne") "रू" else "Rs"
     ): String {
         val formattedNumber = formatIndianSystem(amount)
-        val localizedDigits = if (locale.language == "ne" || locale.language == "hi") {
-            toDevanagariDigits(formattedNumber)
-        } else {
-            formattedNumber
-        }
-        return "$currencySymbol $localizedDigits"
+        return "$currencySymbol $formattedNumber"
     }
 
     /**
@@ -53,17 +46,5 @@ object NumberFormatter {
         val formattedRemaining = result.reverse().toString()
         val formatted = "$formattedRemaining,$lastThree"
         return if (isNegative) "-$formatted" else formatted
-    }
-
-    private fun toDevanagariDigits(input: String): String {
-        val sb = StringBuilder()
-        for (ch in input) {
-            if (ch in '0'..'9') {
-                sb.append(devanagariDigits[ch - '0'])
-            } else {
-                sb.append(ch)
-            }
-        }
-        return sb.toString()
     }
 }

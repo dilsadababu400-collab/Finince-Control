@@ -10,17 +10,41 @@
 
     <string name="dashboard_title">مرکزی صفحہ</string>
     <string name="dashboard_greeting_generic">السلام علیکم، کسان بھائی</string>
+    <string name="greeting_hi">السلام علیکم %1$s 👋</string>
+    <string name="bs_year_format">سال %1$s BS</string>
+    <string name="safe_badge">محفوظ</string>
 
     <string name="card_balance">کل بچت</string>
     <string name="card_income">کل آمدن</string>
     <string name="card_expense">کل اخراجات</string>
     <string name="card_loan">کل قرضہ جات</string>
 
+    <string name="expense_breakdown_title">اخراجات کی تفصیلات</string>
+    <string name="recent_entries_title">حالیہ اندراجات</string>
+    <string name="entries_count_format">%1$d اندراجات</string>
+    <string name="no_entries_season">اس سیزن میں ابھی کوئی اندراج نہیں ہے۔</string>
+    <string name="see_all_format">تمام (%1$d) دیکھیں</string>
+    <string name="show_less">کم دیکھیں</string>
+
+    <string name="delete_entry_title">حساب حذف کریں</string>
+    <string name="delete_entry_confirm">کیا آپ اس اندراج کو حذف کرنا چاہتے ہیں؟</string>
+    <string name="photo_preview_title">رسید کی تصویر</string>
+    <string name="photo_not_found">تصویر نہیں ملی</string>
+    <string name="close">بند کریں</string>
+    <string name="delete_action">حذف کریں</string>
+
+    <string name="filter_total_income_format">کل آمدن (%1$d اندراجات)</string>
+    <string name="filter_total_expense_format">کل اخراجات (%1$d اندراجات)</string>
+    <string name="filter_total_loan_format">کل قرضہ (%1$d اندراجات)</string>
+    <string name="transaction_list_title">اندراجات کی فہرست</string>
+    <string name="no_transactions_found">کوئی حساب نہیں ملا۔</string>
+
     <string name="btn_save">محفوظ کریں</string>
     <string name="btn_cancel">منسوخ کریں</string>
     <string name="btn_share">شیئر کریں</string>
     <string name="btn_generate_pdf">پی ڈی ایف بنائیں</string>
     <string name="btn_send_to_family">اہل خانہ کو بھیجیں</string>
+    <string name="ok">ٹھیک ہے</string>
 
     <string name="add_transaction_title">حساب درج کریں</string>
     <string name="tab_income">آمدن</string>
@@ -28,23 +52,68 @@
     <string name="tab_loan">قرضہ / ادھار</string>
 
     <string name="amount_label">رقم</string>
+    <string name="amount_label_income">آمدن کی رقم</string>
+    <string name="amount_label_expense">اخراجات کی رقم</string>
+    <string name="amount_label_loan">قرضہ کی رقم</string>
+    <string name="voice_input_prompt">آواز کے ذریعے رقم اور تفصیل بتائیں</string>
+
     <string name="amount_hint">0</string>
     <string name="category_label">کیٹیگری</string>
     <string name="subcategory_label">ذیلی کیٹیگری</string>
     <string name="note_label">تفصیل / نوٹ</string>
     <string name="note_hint">کچھ تفصیل لکھیں…</string>
+    <string name="item_name_label">اشیاء کا نام / تفاصیل</string>
+    <string name="item_name_placeholder">مثال: ۵ کوئنٹل دھان فروخت</string>
+    <string name="save_entry_btn">محفوظ کریں</string>
+
     <string name="date_label">تاریخ</string>
     <string name="today">آج</string>
     <string name="yesterday">کل</string>
     <string name="day_before_yesterday">پرھوں</string>
+    <string name="transaction_date_title">حساب کی تاریخ</string>
+    <string name="change_date">تبدیل کریں</string>
+    <string name="nepali_date_format">تاریخ: %1$s</string>
 
     <string name="lender_label">قرض دہندہ کا نام</string>
+    <string name="lender_title">قرض دہندہ کا نام</string>
     <string name="lender_hint">ساہوکار / بینک / رشتہ دار کا نام</string>
+    <string name="quick_lender_moneylender">مقامی ساہوکار</string>
+    <string name="quick_lender_bank">بینک یا کمیٹی</string>
+    <string name="quick_lender_relative">رشتہ دار</string>
+
+    <string name="long_press_rename_hint">(نام تبدیل کرنے کے لیے دبا کر رکھیں)</string>
+    <string name="rename_category_title">کیٹیگری کا نام تبدیل کریں</string>
+    <string name="rename_category_prompt">نیا نام درج کریں:</string>
+
+    <string name="crop_lot_title">اقساط کی قسط</string>
+    <string name="crop_lot_1">قسط ۱</string>
+    <string name="crop_lot_2">قسط ۲</string>
+    <string name="crop_lot_3">قسط ۳</string>
+    <string name="crop_lot_final">آخری قسط</string>
+
     <string name="receipt_photo_label">رسید / بل کی تصویر</string>
+    <string name="receipt_photo_title">رسید یا بل کی تصویر</string>
+    <string name="photo_box_title">تصویر بنائیں</string>
+    <string name="photo_box_subtitle">کھاد، بیج یا بل کی واضح تصویر</string>
+    <string name="photo_clear_badge">واضح</string>
+    <string name="photo_source_title">تصویر کا ذریعہ منتخب کریں</string>
+    <string name="camera">کیمرا سے لیں</string>
+    <string name="gallery">گیلری سے منتخب کریں</string>
 
     <string name="category_manager_title">کیٹیگری کی ترتیب</string>
+    <string name="customize_categories_title">کیٹیگری کی ترتیب</string>
+    <string name="customize_categories_subtitle">اپنی ضرورت کے مطابق کیٹیگریز ترتیب دیں</string>
     <string name="btn_add_category">نئی کیٹیگری شامل کریں</string>
     <string name="btn_add_subcategory">ذیلی کیٹیگری شامل کریں</string>
+    <string name="add_category_btn">+ نئی کیٹیگری شامل کریں</string>
+    <string name="add_subcategory_btn">+ ذیلی کیٹیگری شامل کریں</string>
+    <string name="farmer_tip">کسان مشورہ: کھیتی اور گھریلو اخراجات کے لیے الگ کیٹیگری رکھیں</string>
+    <string name="parent_category_label">مرکزی کیٹیگری</string>
+    <string name="select_icon_label">آئیکن منتخب کریں</string>
+    <string name="none_top_level">مرکزی کیٹیگری (کچھ نہیں)</string>
+    <string name="edit_category_sheet_title">کیٹیگری کی ترمیم</string>
+    <string name="add_category_sheet_title">نئی کیٹیگری شامل کریں</string>
+    <string name="delete_category_title">کیٹیگری حذف کریں</string>
 
     <string name="report_title">حساب رپورٹ</string>
     <string name="filter_all">تمام</string>
@@ -79,6 +148,20 @@
     <string name="cat_bank">بینک و زرعی قرضہ</string>
     <string name="cat_relative">رشتہ دار / دوست</string>
     <string name="cat_other_loan">دیگر قرضہ جات</string>
+
+    <string name="season_paddy">دھان کا سیزن</string>
+    <string name="season_maize">مکئی کا سیزن</string>
+    <string name="season_jute">پٹ سن کا سیزن</string>
+    <string name="season_wheat">گندم کا سیزن</string>
+    <string name="season_mustard">سرسوں کا سیزن</string>
+    <string name="season_vegetable">سبزیوں کا سیزن</string>
+    <string name="season_sugarcane">گنے کا سیزن</string>
+    <string name="season_other">دیگر سیزن</string>
+
+    <string name="household_name_title">اہل خانہ کا نام / سربراہ</string>
+    <string name="household_name_placeholder">مثال: رام بہادر تھارو</string>
+    <string name="about_app_title">کسان حساب کے بارے میں</string>
+    <string name="about_app_subtitle">ورژن 1.0 (ڈیجیٹل بہی کھاتہ)</string>
 
     <string name="language_label">زبان منتخب کریں</string>
     <string name="language_english">English</string>

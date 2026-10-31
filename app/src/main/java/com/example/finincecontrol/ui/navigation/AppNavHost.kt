@@ -22,13 +22,21 @@ fun AppNavHost(
         modifier = modifier
     ) {
         composable(Screen.Dashboard.route) {
-            DashboardScreen()
+            DashboardScreen(
+                onNavigateToAddTransaction = {
+                    navController.navigate(Screen.AddTransaction.route)
+                }
+            )
         }
         composable(Screen.AddTransaction.route) {
-            AddTransactionScreen()
+            AddTransactionScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
         }
         composable(Screen.CategoryManager.route) {
-            CategoryManagerScreen()
+            CategoryManagerScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
         }
         composable(Screen.Report.route) {
             ReportScreen()

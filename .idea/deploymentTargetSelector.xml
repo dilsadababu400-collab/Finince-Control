@@ -4,11 +4,14 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-10-30T09:09:35.455257400Z">
+        <DropdownSelection timestamp="2026-10-31T12:33:06.878111900Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="Wireless" identifier="serviceName=adb-IROBDYO76DF6DQCA-vu7Dht" />
+              <DeviceId pluginId="FirebaseDirectAccess" identifier="reservation=projects/smarthome-0c0a0cdc/deviceSessions/session-2rq26n2l2be8v" />
             </handle>
+            <template>
+              <DeviceId pluginId="FirebaseDirectAccess" type="TEMPLATE" identifier="model_id=frankel/36" />
+            </template>
           </Target>
         </DropdownSelection>
         <DialogSelection>

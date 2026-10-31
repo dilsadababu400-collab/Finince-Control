@@ -33,6 +33,8 @@ import androidx.compose.material.icons.filled.Agriculture
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Handshake
@@ -93,10 +95,21 @@ import java.util.Locale
 
 @Composable
 fun resolveCategoryName(nameKey: String, customName: String?): String {
-    if (!customName.isNullOrBlank()) return customName
     val context = LocalContext.current
     val resId = context.resources.getIdentifier(nameKey, "string", context.packageName)
-    return if (resId != 0) stringResource(id = resId) else nameKey
+    if (resId != 0) {
+        val localizedStr = stringResource(id = resId)
+        if (!customName.isNullOrBlank() &&
+            customName != nameKey &&
+            customName != "foreign Remittance" &&
+            customName != "Household Expense" &&
+            !customName.startsWith("cat_")
+        ) {
+            return customName
+        }
+        return localizedStr
+    }
+    return customName.takeIf { !it.isNullOrBlank() } ?: nameKey
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -118,7 +131,7 @@ fun DashboardScreen(
 
         AlertDialog(
             onDismissRequest = { previewPhotoPath = null },
-            title = { Text("रसीद बिल फोटो (Receipt Photo Preview)") },
+            title = { Text(stringResource(id = R.string.photo_preview_title)) },
             text = {
                 Box(
                     modifier = Modifier
@@ -135,13 +148,13 @@ fun DashboardScreen(
                             modifier = Modifier.fillMaxSize()
                         )
                     } else {
-                        Text("फोटो फेला परेन (Photo not found)")
+                        Text(stringResource(id = R.string.photo_not_found))
                     }
                 }
             },
             confirmButton = {
                 Button(onClick = { previewPhotoPath = null }) {
-                    Text("बन्द गर्नुहोस् (Close)")
+                    Text(stringResource(id = R.string.close))
                 }
             }
         )
@@ -150,10 +163,10 @@ fun DashboardScreen(
     if (selectedFilterType != null) {
         val filteredTransactions = uiState.allTransactions.filter { it.type == selectedFilterType }
         val titleText = when (selectedFilterType) {
-            CategoryType.INCOME -> "कुल आय (Total Income) - ${filteredTransactions.size} वटा"
-            CategoryType.EXPENSE -> "कुल खर्च (Total Expense) - ${filteredTransactions.size} वटा"
-            CategoryType.LOAN -> "कुल कर्ज़ (Total Debt) - ${filteredTransactions.size} वटा"
-            else -> "कारोबार सूची (Transaction List)"
+            CategoryType.INCOME -> stringResource(id = R.string.filter_total_income_format, filteredTransactions.size)
+            CategoryType.EXPENSE -> stringResource(id = R.string.filter_total_expense_format, filteredTransactions.size)
+            CategoryType.LOAN -> stringResource(id = R.string.filter_total_loan_format, filteredTransactions.size)
+            else -> stringResource(id = R.string.transaction_list_title)
         }
 
         ModalBottomSheet(
@@ -172,7 +185,7 @@ fun DashboardScreen(
 
                 if (filteredTransactions.isEmpty()) {
                     Text(
-                        text = "कुनै कारोबार भेटिएन।",
+                        text = stringResource(id = R.string.no_transactions_found),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.outline,
                         modifier = Modifier.padding(vertical = 24.dp)
@@ -221,8 +234,10 @@ fun DashboardScreen(
         ) {
             GreetingCard(
                 householdName = uiState.householdName,
+                selectedYear = uiState.selectedYear,
                 selectedSeason = uiState.selectedSeason,
                 locale = locale,
+                onYearSelected = { year -> viewModel.updateYear(year) },
                 onSeasonSelected = { season -> viewModel.updateSeason(season) }
             )
 
@@ -262,13 +277,29 @@ fun DashboardScreen(
 @Composable
 fun GreetingCard(
     householdName: String,
+    selectedYear: String,
     selectedSeason: String,
     locale: Locale,
-    onSeasonSelected: (String) -> Unit
+    onYearSelected: (String) -> Unit = {},
+    onSeasonSelected: (String) -> Unit = {}
 ) {
-    var expanded by remember { mutableStateOf(false) }
-    val currentBsYear = BikramSambatConverter.getBsYear()
-    val yearDisplay = if (locale.language == "ne" || locale.language == "hi") "वर्ष २०८२/२०८३ BS" else "Year $currentBsYear BS"
+    var yearDropdownExpanded by remember { mutableStateOf(false) }
+    var seasonDropdownExpanded by remember { mutableStateOf(false) }
+
+    val yearsList = listOf(
+        "2081", "2082", "2083", "2084", "2085", "2086", "2087", "2088", "2089", "2090"
+    )
+
+    val seasonsList = listOf(
+        "धान सिजन",
+        "मक्का सिजन",
+        "जूट सिजन",
+        "गेहूँ सिजन",
+        "तोरी सिजन",
+        "तरकारी सिजन",
+        "उखु सिजन",
+        "अन्य सिजन"
+    )
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -287,7 +318,7 @@ fun GreetingCard(
                 modifier = Modifier.weight(1f, fill = false)
             ) {
                 Text(
-                    text = "Hi $householdName 👋",
+                    text = stringResource(id = R.string.greeting_hi, householdName),
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 20.sp
@@ -295,25 +326,84 @@ fun GreetingCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = yearDisplay,
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+
+                // Clickable Year Selector on Dashboard
+                Box {
+                    Surface(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable { yearDropdownExpanded = true },
+                        color = Color.Transparent
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Default.CalendarMonth,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = stringResource(id = R.string.bs_year_format, selectedYear),
+                                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Icon(
+                                imageVector = Icons.Default.ArrowDropDown,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+
+                    DropdownMenu(
+                        expanded = yearDropdownExpanded,
+                        onDismissRequest = { yearDropdownExpanded = false }
+                    ) {
+                        yearsList.forEach { year ->
+                            DropdownMenuItem(
+                                text = {
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        Text(
+                                            text = stringResource(id = R.string.bs_year_format, year),
+                                            fontWeight = if (year == selectedYear) FontWeight.Bold else FontWeight.Normal,
+                                            color = if (year == selectedYear) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                        )
+                                        if (year == selectedYear) {
+                                            Spacer(modifier = Modifier.width(8.dp))
+                                            Icon(
+                                                imageVector = Icons.Default.Check,
+                                                contentDescription = null,
+                                                tint = MaterialTheme.colorScheme.primary,
+                                                modifier = Modifier.size(16.dp)
+                                            )
+                                        }
+                                    }
+                                },
+                                onClick = {
+                                    onYearSelected(year)
+                                    yearDropdownExpanded = false
+                                }
+                            )
+                        }
+                    }
+                }
             }
 
             Spacer(modifier = Modifier.width(12.dp))
 
+            // Clickable Season Selector on Dashboard
             Box {
                 Surface(
                     modifier = Modifier
                         .clip(RoundedCornerShape(20.dp))
-                        .clickable { expanded = true },
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f),
+                        .clickable { seasonDropdownExpanded = true },
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f),
                     contentColor = MaterialTheme.colorScheme.primary
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(
@@ -321,7 +411,7 @@ fun GreetingCard(
                             contentDescription = null,
                             modifier = Modifier.size(16.dp)
                         )
-                        Spacer(modifier = Modifier.width(4.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
                         Text(
                             text = selectedSeason,
                             style = MaterialTheme.typography.labelMedium,
@@ -329,6 +419,7 @@ fun GreetingCard(
                             maxLines = 1,
                             softWrap = false
                         )
+                        Spacer(modifier = Modifier.width(2.dp))
                         Icon(
                             imageVector = Icons.Default.ArrowDropDown,
                             contentDescription = null,
@@ -338,22 +429,32 @@ fun GreetingCard(
                 }
 
                 DropdownMenu(
-                    expanded = expanded,
-                    onDismissRequest = { expanded = false }
+                    expanded = seasonDropdownExpanded,
+                    onDismissRequest = { seasonDropdownExpanded = false }
                 ) {
-                    listOf(
-                        "धान सिजन २०८३",
-                        "मक्का सिजन २०८३",
-                        "जूट सिजन २०८३",
-                        "गेहूँ सिजन २०८३",
-                        "तरकारी सिजन २०८३",
-                        "धान सिजन २०८२"
-                    ).forEach { season ->
+                    seasonsList.forEach { season ->
                         DropdownMenuItem(
-                            text = { Text(season, fontWeight = FontWeight.Bold) },
+                            text = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        text = season,
+                                        fontWeight = if (season == selectedSeason) FontWeight.Bold else FontWeight.Normal,
+                                        color = if (season == selectedSeason) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                                    )
+                                    if (season == selectedSeason) {
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Icon(
+                                            imageVector = Icons.Default.Check,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.primary,
+                                            modifier = Modifier.size(16.dp)
+                                        )
+                                    }
+                                }
+                            },
                             onClick = {
                                 onSeasonSelected(season)
-                                expanded = false
+                                seasonDropdownExpanded = false
                             }
                         )
                     }
@@ -406,7 +507,7 @@ fun SummaryCardsGrid(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Text(
-                                text = "सुरक्षित (Safe)",
+                                text = stringResource(id = R.string.safe_badge),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold
                             )
@@ -579,7 +680,7 @@ fun ExpenseBreakdownCard(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "खर्च विवरण (Expense Breakdown)",
+                        text = stringResource(id = R.string.expense_breakdown_title),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -601,7 +702,7 @@ fun ExpenseBreakdownCard(
 
             if (breakdownList.isEmpty()) {
                 Text(
-                    text = "अभी कोई खर्च नहीं हुआ है — '+' बटन दबाकर हिसाब जोड़ें",
+                    text = stringResource(id = R.string.no_entries_season),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.outline,
                     modifier = Modifier.padding(vertical = 12.dp)
@@ -677,8 +778,8 @@ fun RecentTransactionsCard(
     if (deleteCandidateId != null) {
         AlertDialog(
             onDismissRequest = { deleteCandidateId = null },
-            title = { Text("हिसाब हटाउने (Delete Entry)") },
-            text = { Text("के तपाईं यो हिसाब हटाउन चाहनुहुन्छ? (Are you sure you want to delete this transaction?)") },
+            title = { Text(stringResource(id = R.string.delete_entry_title)) },
+            text = { Text(stringResource(id = R.string.delete_entry_confirm)) },
             confirmButton = {
                 Button(
                     onClick = {
@@ -687,12 +788,12 @@ fun RecentTransactionsCard(
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
                 ) {
-                    Text("हटाउनुहोस् (Delete)", color = Color.White)
+                    Text(stringResource(id = R.string.delete_action), color = Color.White)
                 }
             },
             dismissButton = {
                 OutlinedButton(onClick = { deleteCandidateId = null }) {
-                    Text("रद्द गर्नुहोस् (Cancel)")
+                    Text(stringResource(id = R.string.btn_cancel))
                 }
             }
         )
@@ -711,11 +812,11 @@ fun RecentTransactionsCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "पछिल्ला कारोबारहरू (Recent Entries)",
+                    text = stringResource(id = R.string.recent_entries_title),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                 )
                 Text(
-                    text = "${transactions.size} वटा",
+                    text = stringResource(id = R.string.entries_count_format, transactions.size),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.outline
                 )
@@ -724,12 +825,27 @@ fun RecentTransactionsCard(
             Spacer(modifier = Modifier.height(12.dp))
 
             if (transactions.isEmpty()) {
-                Text(
-                    text = "कुनै कारोबार भेटिएन।",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.outline,
-                    modifier = Modifier.padding(vertical = 12.dp)
-                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 20.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(
+                            imageVector = Icons.Default.Agriculture,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.outline.copy(alpha = 0.4f),
+                            modifier = Modifier.size(36.dp)
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = stringResource(id = R.string.no_entries_season),
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                            color = MaterialTheme.colorScheme.outline
+                        )
+                    }
+                }
             } else {
                 displayedTransactions.forEach { tx ->
                     TransactionItemRow(
@@ -748,7 +864,7 @@ fun RecentTransactionsCard(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
-                            text = if (showAll) "कम हेर्नुहोस् (Show Less)" else "सबै (${transactions.size}) हेर्नुहोस् (See All)",
+                            text = if (showAll) stringResource(id = R.string.show_less) else stringResource(id = R.string.see_all_format, transactions.size),
                             color = MaterialTheme.colorScheme.primary,
                             fontWeight = FontWeight.Bold
                         )

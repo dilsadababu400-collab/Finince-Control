@@ -52,6 +52,8 @@ object DatabaseSeeder {
                     categoryId = 1,
                     amount = 45000.0,
                     date = now - (dayInMillis * 1),
+                    season = "धान सिजन",
+                    year = "२०८३",
                     note = "धान बिक्री - किश्त १"
                 ),
                 TransactionEntity(
@@ -60,6 +62,8 @@ object DatabaseSeeder {
                     categoryId = 6,
                     amount = 25000.0,
                     date = now - (dayInMillis * 3),
+                    season = "धान सिजन",
+                    year = "२०८३",
                     note = "परदेशबाट आएको (Remittance)"
                 ),
                 TransactionEntity(
@@ -68,6 +72,8 @@ object DatabaseSeeder {
                     categoryId = 9,
                     amount = 22000.0,
                     date = now - (dayInMillis * 2),
+                    season = "धान सिजन",
+                    year = "२०८३",
                     note = "खाद र बीउ (Fertilizer & seed)"
                 ),
                 TransactionEntity(
@@ -76,6 +82,8 @@ object DatabaseSeeder {
                     categoryId = 13,
                     amount = 7500.0,
                     date = now - (dayInMillis * 4),
+                    season = "धान सिजन",
+                    year = "२०८३",
                     note = "किराना सामान (Groceries)"
                 ),
                 TransactionEntity(
@@ -84,8 +92,30 @@ object DatabaseSeeder {
                     categoryId = 17,
                     amount = 12000.0,
                     date = now - (dayInMillis * 5),
+                    season = "धान सिजन",
+                    year = "२०८३",
                     note = "स्थानीय साहूकार कर्जा",
                     lenderName = "रामप्रसाद साहुजी"
+                ),
+                TransactionEntity(
+                    id = 6,
+                    type = CategoryType.INCOME,
+                    categoryId = 3,
+                    amount = 38000.0,
+                    date = now - (dayInMillis * 2),
+                    season = "जूट सिजन",
+                    year = "२०८३",
+                    note = "जूट बिक्री (Jute sales)"
+                ),
+                TransactionEntity(
+                    id = 7,
+                    type = CategoryType.EXPENSE,
+                    categoryId = 10,
+                    amount = 12500.0,
+                    date = now - (dayInMillis * 3),
+                    season = "जूट सिजन",
+                    year = "२०८३",
+                    note = "जूट काट्ने र धुने मजदूरी (Labor)"
                 )
             )
             for (tx in sampleTransactions) {
