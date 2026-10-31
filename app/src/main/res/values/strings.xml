@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kisan Hisab</string>
+    <string name="currency_symbol">Rs</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_add">Add</string>
+    <string name="tab_report">Report</string>
+    <string name="tab_more">More</string>
+
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_greeting_generic">Namaste, Farmer Friend</string>
+
+    <string name="card_balance">Total Balance</string>
+    <string name="card_income">Total Income</string>
+    <string name="card_expense">Total Expense</string>
+    <string name="card_loan">Total Debt</string>
+
+    <string name="btn_save">Save Entry</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_share">Share</string>
+    <string name="btn_generate_pdf">Create PDF</string>
+    <string name="btn_send_to_family">Send to Family</string>
+
+    <string name="add_transaction_title">Add Entry</string>
+    <string name="tab_income">Income</string>
+    <string name="tab_expense">Expense</string>
+    <string name="tab_loan">Loan / Debt</string>
+
+    <string name="amount_label">Amount</string>
+    <string name="amount_hint">0</string>
+    <string name="category_label">Category</string>
+    <string name="subcategory_label">Sub-category</string>
+    <string name="note_label">Note</string>
+    <string name="note_hint">Write a brief note...</string>
+    <string name="date_label">Date</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="day_before_yesterday">Day Before</string>
+
+    <string name="lender_label">Lender Name</string>
+    <string name="lender_hint">Name of Moneylender / Bank / Relative</string>
+    <string name="receipt_photo_label">Receipt Photo</string>
+
+    <string name="category_manager_title">Manage Categories</string>
+    <string name="btn_add_category">Add New Category</string>
+    <string name="btn_add_subcategory">Add Sub-category</string>
+
+    <string name="report_title">Hisab Report</string>
+    <string name="filter_all">All</string>
+    <string name="filter_income">Income</string>
+    <string name="filter_expense">Expense</string>
+
+    <string name="section_income">1. Income Breakdown</string>
+    <string name="section_expense">2. Expense Breakdown</string>
+    <string name="section_balance">Net Savings / Balance</string>
+    <string name="section_loan">3. Remaining Debt / Loans</string>
+
+    <string name="cat_farming">Farming &amp; Harvest</string>
+    <string name="cat_paddy">Paddy / Rice Sales</string>
+    <string name="cat_maize">Maize / Corn Sales</string>
+    <string name="cat_jute">Jute Sales</string>
+    <string name="cat_wheat">Wheat Sales</string>
+    <string name="cat_vegetable">Vegetables &amp; Milk</string>
+    <string name="cat_labor_income">Labor &amp; Rental Income</string>
+    <string name="cat_remittance">Foreign Remittance</string>
+    <string name="cat_other_income">Other Income</string>
+
+    <string name="cat_fertilizer">Seeds &amp; Fertilizer</string>
+    <string name="cat_labor">Farm Labor</string>
+    <string name="cat_tractor">Tractor &amp; Fuel</string>
+    <string name="cat_household">Household Expenses</string>
+    <string name="cat_groceries">Groceries</string>
+    <string name="cat_medical">Medical &amp; Clinic</string>
+    <string name="cat_school">School Fees &amp; Books</string>
+    <string name="cat_other_household">Other Household</string>
+
+    <string name="cat_moneylender">Local Moneylender</string>
+    <string name="cat_bank">Bank &amp; Co-op Loan</string>
+    <string name="cat_relative">Relative / Friend</string>
+    <string name="cat_other_loan">Other Loan</string>
+
+    <string name="language_label">Select Language</string>
+    <string name="language_english">English</string>
+    <string name="language_nepali">नेपाली (Nepali)</string>
+    <string name="language_hindi">हिन्दी (Hindi)</string>
+    <string name="language_urdu">اردو (Urdu)</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="offline_badge">Offline Mode - Data Secured Locally</string>
+</resources>

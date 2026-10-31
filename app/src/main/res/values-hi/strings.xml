@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">किसान हिसाब</string>
+    <string name="currency_symbol">Rs</string>
+
+    <string name="tab_home">होम</string>
+    <string name="tab_add">जोड़ें</string>
+    <string name="tab_report">रिपोर्ट</string>
+    <string name="tab_more">अन्य</string>
+
+    <string name="dashboard_title">मुख्य विवरण</string>
+    <string name="dashboard_greeting_generic">नमस्ते, किसान भाई</string>
+
+    <string name="card_balance">कुल बचत</string>
+    <string name="card_income">कुल आय</string>
+    <string name="card_expense">कुल खर्च</string>
+    <string name="card_loan">कुल कर्ज़</string>
+
+    <string name="btn_save">सेव करें</string>
+    <string name="btn_cancel">रद्द करें</string>
+    <string name="btn_share">शेयर करें</string>
+    <string name="btn_generate_pdf">PDF बनाएं</string>
+    <string name="btn_send_to_family">परिवार को भेजें</string>
+
+    <string name="add_transaction_title">हिसाब जोड़ें</string>
+    <string name="tab_income">आय</string>
+    <string name="tab_expense">खर्च</string>
+    <string name="tab_loan">कर्ज़ / उधार</string>
+
+    <string name="amount_label">राशि</string>
+    <string name="amount_hint">०</string>
+    <string name="category_label">कैटेगरी</string>
+    <string name="subcategory_label">उप-कैटेगरी</string>
+    <string name="note_label">विवरण / नोट</string>
+    <string name="note_hint">कोई विवरण लिखें…</string>
+    <string name="date_label">तारीख</string>
+    <string name="today">आज</string>
+    <string name="yesterday">कल</string>
+    <string name="day_before_yesterday">परसों</string>
+
+    <string name="lender_label">साहूकार / बैंक का नाम</string>
+    <string name="lender_hint">साहूकार / बैंक / रिश्तेदार का नाम</string>
+    <string name="receipt_photo_label">रसीद / बिल की फोटो</string>
+
+    <string name="category_manager_title">कैटेगरी मिलाएँ</string>
+    <string name="btn_add_category">नई कैटेगरी जोड़ें</string>
+    <string name="btn_add_subcategory">उप-कैटेगरी जोड़ें</string>
+
+    <string name="report_title">हिसाब रिपोर्ट</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_income">आय</string>
+    <string name="filter_expense">खर्च</string>
+
+    <string name="section_income">१. आय का विवरण</string>
+    <string name="section_expense">२. खर्च का विवरण</string>
+    <string name="section_balance">कुल बचत</string>
+    <string name="section_loan">३. बाकी कर्ज़ व उधार</string>
+
+    <string name="cat_farming">खेती व फसल बिक्री</string>
+    <string name="cat_paddy">धान बिक्री</string>
+    <string name="cat_maize">मक्का बिक्री</string>
+    <string name="cat_jute">जूट बिक्री</string>
+    <string name="cat_wheat">गेहूँ बिक्री</string>
+    <string name="cat_vegetable">सब्जी व दूध</string>
+    <string name="cat_labor_income">मजदूरी व ट्रैक्टर भाड़ा</string>
+    <string name="cat_remittance">विदेश से आया पैसा</string>
+    <string name="cat_other_income">अन्य आय</string>
+
+    <string name="cat_fertilizer">खाद व बीज</string>
+    <string name="cat_labor">खेती मजदूरी</string>
+    <string name="cat_tractor">ट्रैक्टर व डीजल</string>
+    <string name="cat_household">घर खर्च</string>
+    <string name="cat_groceries">किराना सामान</string>
+    <string name="cat_medical">दवा व इलाज</string>
+    <string name="cat_school">स्कूल फीस व किताबें</string>
+    <string name="cat_other_household">अन्य घरेलू खर्च</string>
+
+    <string name="cat_moneylender">स्थानीय साहूकार</string>
+    <string name="cat_bank">बैंक व समिति का लोन</string>
+    <string name="cat_relative">रिश्तेदार / दोस्त</string>
+    <string name="cat_other_loan">अन्य कर्ज़</string>
+
+    <string name="language_label">भाषा चुनें</string>
+    <string name="language_english">English</string>
+    <string name="language_nepali">नेपाली (Nepali)</string>
+    <string name="language_hindi">हिन्दी (Hindi)</string>
+    <string name="language_urdu">اردو (Urdu)</string>
+
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="offline_badge">सुरक्षित डिजिटल बही खाता (ऑफलाइन)</string>
+</resources>

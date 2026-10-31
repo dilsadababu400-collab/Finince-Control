@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">किसान हिसाब</string>
+    <string name="currency_symbol">रू</string>
+
+    <string name="tab_home">गृह</string>
+    <string name="tab_add">थप्नुहोस्</string>
+    <string name="tab_report">प्रतिवेदन</string>
+    <string name="tab_more">थप</string>
+
+    <string name="dashboard_title">मुख्य विवरण</string>
+    <string name="dashboard_greeting_generic">नमस्ते, किसान मित्र</string>
+
+    <string name="card_balance">कुल बचत रकम</string>
+    <string name="card_income">कुल आम्दानी</string>
+    <string name="card_expense">कुल खर्च</string>
+    <string name="card_loan">कुल बाँकी कर्जा</string>
+
+    <string name="btn_save">सेभ गर्नुहोस्</string>
+    <string name="btn_cancel">रद्द गर्नुहोस्</string>
+    <string name="btn_share">शेयर गर्नुहोस्</string>
+    <string name="btn_generate_pdf">PDF बनाउनुहोस्</string>
+    <string name="btn_send_to_family">परिवारलाई पठाउनुहोस्</string>
+
+    <string name="add_transaction_title">हिसाब थप्नुहोस्</string>
+    <string name="tab_income">आय</string>
+    <string name="tab_expense">खर्च</string>
+    <string name="tab_loan">कर्जा / सापट</string>
+
+    <string name="amount_label">रकम</string>
+    <string name="amount_hint">०</string>
+    <string name="category_label">श्रेणी</string>
+    <string name="subcategory_label">उप-श्रेणी</string>
+    <string name="note_label">विवरण / नोट</string>
+    <string name="note_hint">केही नोट लेख्नुहोस्…</string>
+    <string name="date_label">मिति</string>
+    <string name="today">आज</string>
+    <string name="yesterday">हिजो</string>
+    <string name="day_before_yesterday">अस्ति</string>
+
+    <string name="lender_label">साहू/संस्थाको नाम</string>
+    <string name="lender_hint">साहूकार / बैंक / नातेदारको नाम</string>
+    <string name="receipt_photo_label">रसिद / बिलको फोटो</string>
+
+    <string name="category_manager_title">श्रेणी मिलाउनुहोस्</string>
+    <string name="btn_add_category">नयाँ श्रेणी जोड्नुहोस्</string>
+    <string name="btn_add_subcategory">उप-श्रेणी जोड्नुहोस्</string>
+
+    <string name="report_title">हिसाब रिपोर्ट</string>
+    <string name="filter_all">सबै</string>
+    <string name="filter_income">आय</string>
+    <string name="filter_expense">खर्च</string>
+
+    <string name="section_income">१. आम्दानी विवरण</string>
+    <string name="section_expense">२. खर्च विवरण</string>
+    <string name="section_balance">बचत रकम (कुल बचाउ)</string>
+    <string name="section_loan">३. बाँकी कर्जा तथा सापट</string>
+
+    <string name="cat_farming">खेती तथा उपज बिक्री</string>
+    <string name="cat_paddy">धान बिक्री</string>
+    <string name="cat_maize">मक्का बिक्री</string>
+    <string name="cat_jute">जूट बिक्री</string>
+    <string name="cat_wheat">गहुँ बिक्री</string>
+    <string name="cat_vegetable">तरकारी तथा दूध</string>
+    <string name="cat_labor_income">ज्याला तथा ट्रयाक्टर भाडा</string>
+    <string name="cat_remittance">परदेशबाट आएको</string>
+    <string name="cat_other_income">अन्य आम्दानी</string>
+
+    <string name="cat_fertilizer">खाद, बीउ तथा औषधि</string>
+    <string name="cat_labor">खेती मजदुर ज्याला</string>
+    <string name="cat_tractor">ट्याक्टर र डिजेल</string>
+    <string name="cat_household">घर खर्च</string>
+    <string name="cat_groceries">किराना सामान</string>
+    <string name="cat_medical">उपचार तथा औषधि</string>
+    <string name="cat_school">स्कुल फि तथा किताब</string>
+    <string name="cat_other_household">अन्य घरायसी खर्च</string>
+
+    <string name="cat_moneylender">स्थानीय साहूकार</string>
+    <string name="cat_bank">कृषि सहकारी तथा बैंक</string>
+    <string name="cat_relative">नातेदार / इष्टमित्र</string>
+    <string name="cat_other_loan">अन्य कर्जा</string>
+
+    <string name="language_label">भाषा छान्नुहोस्</string>
+    <string name="language_english">English</string>
+    <string name="language_nepali">नेपाली (Nepali)</string>
+    <string name="language_hindi">हिन्दी (Hindi)</string>
+    <string name="language_urdu">اردو (Urdu)</string>
+
+    <string name="settings_title">सेटिङहरू</string>
+    <string name="offline_badge">डिजिटल बही खाता सुरक्षित (अफलाइन)</string>
+</resources>

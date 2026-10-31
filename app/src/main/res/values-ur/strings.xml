@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">کسان حساب</string>
+    <string name="currency_symbol">Rs</string>
+
+    <string name="tab_home">ہوم</string>
+    <string name="tab_add">اندراج</string>
+    <string name="tab_report">رپورٹ</string>
+    <string name="tab_more">مزید</string>
+
+    <string name="dashboard_title">مرکزی صفحہ</string>
+    <string name="dashboard_greeting_generic">السلام علیکم، کسان بھائی</string>
+
+    <string name="card_balance">کل بچت</string>
+    <string name="card_income">کل آمدن</string>
+    <string name="card_expense">کل اخراجات</string>
+    <string name="card_loan">کل قرضہ جات</string>
+
+    <string name="btn_save">محفوظ کریں</string>
+    <string name="btn_cancel">منسوخ کریں</string>
+    <string name="btn_share">شیئر کریں</string>
+    <string name="btn_generate_pdf">پی ڈی ایف بنائیں</string>
+    <string name="btn_send_to_family">اہل خانہ کو بھیجیں</string>
+
+    <string name="add_transaction_title">حساب درج کریں</string>
+    <string name="tab_income">آمدن</string>
+    <string name="tab_expense">خرچہ</string>
+    <string name="tab_loan">قرضہ / ادھار</string>
+
+    <string name="amount_label">رقم</string>
+    <string name="amount_hint">0</string>
+    <string name="category_label">کیٹیگری</string>
+    <string name="subcategory_label">ذیلی کیٹیگری</string>
+    <string name="note_label">تفصیل / نوٹ</string>
+    <string name="note_hint">کچھ تفصیل لکھیں…</string>
+    <string name="date_label">تاریخ</string>
+    <string name="today">آج</string>
+    <string name="yesterday">کل</string>
+    <string name="day_before_yesterday">پرھوں</string>
+
+    <string name="lender_label">قرض دہندہ کا نام</string>
+    <string name="lender_hint">ساہوکار / بینک / رشتہ دار کا نام</string>
+    <string name="receipt_photo_label">رسید / بل کی تصویر</string>
+
+    <string name="category_manager_title">کیٹیگری کی ترتیب</string>
+    <string name="btn_add_category">نئی کیٹیگری شامل کریں</string>
+    <string name="btn_add_subcategory">ذیلی کیٹیگری شامل کریں</string>
+
+    <string name="report_title">حساب رپورٹ</string>
+    <string name="filter_all">تمام</string>
+    <string name="filter_income">آمدن</string>
+    <string name="filter_expense">اخراجات</string>
+
+    <string name="section_income">1۔ آمدن کی تفصیلات</string>
+    <string name="section_expense">2۔ اخراجات کی تفصیلات</string>
+    <string name="section_balance">کل صاف بچت</string>
+    <string name="section_loan">3۔ باقایا قرضہ جات</string>
+
+    <string name="cat_farming">کھیتی باڑی و فصل فروخت</string>
+    <string name="cat_paddy">دھان فروخت</string>
+    <string name="cat_maize">مکئی فروخت</string>
+    <string name="cat_jute">پٹ سن فروخت</string>
+    <string name="cat_wheat">گندم فروخت</string>
+    <string name="cat_vegetable">سبزیاں و دودھ</string>
+    <string name="cat_labor_income">مزدوری و ٹریکٹر کرایہ</string>
+    <string name="cat_remittance">بیرون ملک سے رقم</string>
+    <string name="cat_other_income">دیگر آمدن</string>
+
+    <string name="cat_fertilizer">کھاد، بیج و ادویات</string>
+    <string name="cat_labor">کھیت کے مزدور</string>
+    <string name="cat_tractor">ٹریکٹر و ڈیزل</string>
+    <string name="cat_household">گھریلو اخراجات</string>
+    <string name="cat_groceries">راشن و سودا سلف</string>
+    <string name="cat_medical">علاج و ادویات</string>
+    <string name="cat_school">اسکول فیس و کتب</string>
+    <string name="cat_other_household">دیگر گھریلو خرچ</string>
+
+    <string name="cat_moneylender">مقامی ساہوکار</string>
+    <string name="cat_bank">بینک و زرعی قرضہ</string>
+    <string name="cat_relative">رشتہ دار / دوست</string>
+    <string name="cat_other_loan">دیگر قرضہ جات</string>
+
+    <string name="language_label">زبان منتخب کریں</string>
+    <string name="language_english">English</string>
+    <string name="language_nepali">নেपाली (Nepali)</string>
+    <string name="language_hindi">हिन्दी (Hindi)</string>
+    <string name="language_urdu">اردو (Urdu)</string>
+
+    <string name="settings_title">سیٹنگز</string>
+    <string name="offline_badge">ڈیجیٹل بہی کھاتہ محفوظ (آف لائن)</string>
+</resources>
