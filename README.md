@@ -18,4 +18,4 @@ Kisan Hisab allows users to separate financial records by year and agricultural 
 
 | Season Dashboard | Add Entry (`Income / Expense / Udhar`) | Udhar Khata (`Lenden`) |
 | :---: | :---: | :---: |
-| ![Season Dashboard](season-dashboard.jpg) | ![Add Entry](add-entry.jpg) | ![Udhar Khata](udhar-khata.jpg) |
+| ![Season Dashboard](season-dashboard.jpeg) | ![Add Entry](add-entry.jpeg) | ![Udhar Khata](udhar-khata.jpeg) |
